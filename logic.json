@@ -1,0 +1,15 @@
+{
+  "name": "DECODE Cube mutant",
+  "version": 1,
+  "output": "Hello World!",
+  "grammar": {"0": "1DE.CO.DE0", "1": "1.D.E.C.O.D.E.0"},
+  "cube": {"dimensions": [3, 2, 2], "cells": 12},
+  "pipeline": ["decode_tokens", "parse_json", "verify_packet", "derive_key4", "derive_route", "rebuild_cube", "verify_axis_keys", "verify_witnesses", "decode_utf8"],
+  "validation": {
+    "axis": {"x": "key_1", "y": "key_2", "z": "key_3"},
+    "global": "key_4 validates axis keys and submetadata",
+    "feedback": ["d5a", "d5b", "d5c", "d5d"],
+    "accept": "all checks are true"
+  },
+  "mutant": {"deterministic": true, "odd_generation_inverts_tokens": true, "route_depends_on": ["key4", "generation", "enabled"]}
+}
